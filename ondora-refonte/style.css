@@ -643,7 +643,7 @@ em { font-style: normal; }
   width: 22px;
   height: 22px;
   transition: none;
-  border-color: var(--amber);
+  border-color: var(--sage);
 }
 
 .pj-panel-box .pj-br--tl { top: 12px; left: 12px; }
@@ -701,7 +701,7 @@ em { font-style: normal; }
 
 .pj-meta-label {
   font-family: var(--font);
-  color: var(--amber);
+  color: var(--sage);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.68rem;
