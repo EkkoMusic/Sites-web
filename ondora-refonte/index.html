@@ -176,7 +176,18 @@
     <div class="container">
       <div class="apropos-inner">
         <figure class="apropos-visual">
-          <img src="images/apropos-vu.jpg" alt="Vu-mètre allumé en gros plan" loading="lazy" />
+          <svg class="vu" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vu-mètre allumé en gros plan">
+            <defs>
+              <mask id="vuWindow" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="1000">
+                <image href="images/apropos-vu-window.png" width="800" height="1000" />
+              </mask>
+              <filter id="vuSoft" filterUnits="userSpaceOnUse" x="0" y="0" width="800" height="1000"><feGaussianBlur stdDeviation="1.5" /></filter>
+            </defs>
+            <image href="images/apropos-vu.jpg" width="800" height="1000" />
+            <g mask="url(#vuWindow)">
+              <line id="vuNeedle" x1="336" y1="605" x2="336" y2="228" stroke="#2a180a" stroke-width="4" stroke-linecap="round" opacity="0.85" filter="url(#vuSoft)" transform="rotate(-44.25 336 605)" />
+            </g>
+          </svg>
         </figure>
 
         <div class="apropos-content">
@@ -243,11 +254,11 @@
           <a href="tel:0768846648">07 68 84 66 48</a>
         </li>
         <li class="contact-item">
-          <span class="contact-label">Email</span>
+          <span class="contact-label">Email Tours</span>
           <a href="mailto:aubertristan@gmail.com">aubertristan@gmail.com</a>
         </li>
         <li class="contact-item">
-          <span class="contact-label">Email</span>
+          <span class="contact-label">Email Saint-Brieuc</span>
           <a href="mailto:pierresanges@gmail.com">pierresanges@gmail.com</a>
         </li>
         <li class="contact-item">

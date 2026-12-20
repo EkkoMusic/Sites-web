@@ -304,3 +304,31 @@ window.addEventListener('scroll', () => {
     if (visible && !rafId) { lastY = window.scrollY; rafId = requestAnimationFrame(frame); }
   }).observe(reelL.ownerSVGElement);
 })();
+
+// ─── Vu-mètre (À propos) : l'aiguille réagit au défilement ───
+(function () {
+  const needle = document.getElementById('vuNeedle');
+  if (!needle) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const REST = -44.25, MAX = 38;   // butée gauche (position de la photo) et zone rouge
+  let visible = false, rafId = null;
+  let lastY = window.scrollY, level = 0, angle = REST;
+
+  function frame() {
+    const y = window.scrollY;
+    const speed = Math.min(1, Math.abs(y - lastY) / 30);
+    lastY = y;
+    level += (speed - level) * (speed > level ? 0.3 : 0.045);
+    const flutter = level > 0.03 ? (Math.random() - 0.5) * 6 * level : 0;
+    const target = REST + level * (MAX - REST) + flutter;
+    angle += (target - angle) * (target > angle ? 0.22 : 0.07);
+    needle.setAttribute('transform', `rotate(${angle.toFixed(2)} 336 605)`);
+    rafId = visible ? requestAnimationFrame(frame) : null;
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !rafId) { lastY = window.scrollY; rafId = requestAnimationFrame(frame); }
+  }).observe(needle.ownerSVGElement);
+})();
