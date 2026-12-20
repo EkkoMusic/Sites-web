@@ -100,7 +100,7 @@ em { font-style: normal; }
   grid-template-columns: 1fr auto;
   align-items: end;
   gap: 1rem 3rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: 4rem;
 }
 
 .section-header .section-title { margin-bottom: 0; }
@@ -386,7 +386,7 @@ em { font-style: normal; }
 .manifesto {
   background: var(--paper);
   color: var(--ink);
-  padding: 8rem 0;
+  padding: 10rem 0;
 }
 
 
@@ -421,10 +421,10 @@ em { font-style: normal; }
   border-radius: 2px;
 }
 
-.manifesto-visual img {
+.manifesto-visual svg {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 
 
@@ -433,7 +433,7 @@ em { font-style: normal; }
    ═══════════════════════════════════════════════════════ */
 .services {
   position: relative;
-  padding: 8rem 0;
+  padding: 10rem 0;
   overflow: hidden;
   background: var(--espresso);
 }
@@ -561,7 +561,7 @@ em { font-style: normal; }
    PROJETS
    ═══════════════════════════════════════════════════════ */
 .projets {
-  padding: 8rem 0;
+  padding: 10rem 0;
   background: var(--espresso-2);
 }
 
@@ -789,7 +789,7 @@ em { font-style: normal; }
    À PROPOS (fond papier)
    ═══════════════════════════════════════════════════════ */
 .apropos {
-  padding: 8rem 0 5rem;
+  padding: 10rem 0 7rem;
   background: var(--paper);
   color: var(--ink);
 }
@@ -918,7 +918,7 @@ em { font-style: normal; }
    CONTACT
    ═══════════════════════════════════════════════════════ */
 .contact {
-  padding: 8rem 0;
+  padding: 10rem 0;
   background: var(--espresso);
 }
 
@@ -1143,12 +1143,12 @@ em { font-style: normal; }
 
   .manifesto,
   .projets,
-  .contact { padding: 5.5rem 0; }
+  .contact { padding: 7rem 0; }
 
-  .apropos { padding: 5.5rem 0 4rem; }
+  .apropos { padding: 7rem 0 5rem; }
 
 
-  .services { padding: 5.5rem 0; }
+  .services { padding: 7rem 0; }
 
   .projets-grid { grid-template-columns: repeat(2, 1fr); }
 

@@ -256,3 +256,37 @@ window.addEventListener('scroll', () => {
     }
   });
 }, { passive: true });
+
+// ─── Magnétophone : bobines liées au défilement, aiguille du vu-mètre ───
+(function () {
+  const reelL  = document.getElementById('tapeReelL');
+  const reelR  = document.getElementById('tapeReelR');
+  const needle = document.getElementById('tapeNeedle');
+  if (!reelL || !reelR || !needle) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const REST = -38.5, MAX = 32;
+  let visible = false, rafId = null;
+  let lastY = window.scrollY, level = 0, angle = REST;
+
+  function frame() {
+    const y = window.scrollY;
+    reelL.setAttribute('transform', `rotate(${(y * 0.3) % 360} 188.1 77.6)`);
+    reelR.setAttribute('transform', `rotate(${(y * 0.45) % 360} 923.8 97)`);
+
+    const speed = Math.min(1, Math.abs(y - lastY) / 35);
+    lastY = y;
+    level += (speed - level) * (speed > level ? 0.35 : 0.05);
+    const flutter = level > 0.03 ? (Math.random() - 0.5) * 7 * level : 0;
+    const target = REST + level * (MAX - REST) + flutter;
+    angle += (target - angle) * (target > angle ? 0.25 : 0.08);
+    needle.setAttribute('transform', `rotate(${angle.toFixed(2)} 667.5 762.5)`);
+
+    rafId = visible ? requestAnimationFrame(frame) : null;
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !rafId) { lastY = window.scrollY; rafId = requestAnimationFrame(frame); }
+  }).observe(reelL.ownerSVGElement);
+})();
