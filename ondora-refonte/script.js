@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   ONDORA PRODUCTIONS — Script
+   ONDORA PRODUCTIONS - Script
    ═══════════════════════════════════════════════════════ */
 
 // ─── Navbar scroll effect ───
@@ -107,88 +107,7 @@ if (heroEl && albumsInner) {
   animateTilt();
 }
 
-// ─── Services — carousel vertical style Resort Kaskady ───
-const servicesScrollZone = document.getElementById('servicesScrollZone');
-const svcCards           = document.querySelectorAll('.svc-card');
-const svcDots            = document.querySelectorAll('.svc-dot');
-const servicesGhostEl    = document.getElementById('servicesGhost');
-const svcScrollHintEl    = document.getElementById('svcScrollHint');
-const TOTAL_SLIDES       = 3;
-const SLIDE_NAMES        = ['Post-Production', 'Composition', 'Enregistrement'];
-
-let svcTargetOffset  = 0;
-let svcCurrentOffset = 0;
-let svcActiveDot     = -1;
-let svcRafRunning    = false;
-
-function isSvcMobile() { return window.innerWidth <= 768; }
-
-function updateServicesTarget() {
-  if (!servicesScrollZone || isSvcMobile()) return;
-  const rect      = servicesScrollZone.getBoundingClientRect();
-  const zoneH     = servicesScrollZone.offsetHeight;
-  const vh        = window.innerHeight;
-  const scrolled  = Math.max(0, -rect.top);
-  const maxScroll = zoneH - vh;
-  const progress  = Math.min(1, scrolled / maxScroll);
-
-  svcTargetOffset = progress * (TOTAL_SLIDES - 1) * 100;
-
-  // Scroll hint : disparaît dès qu'on entre dans la zone
-  if (svcScrollHintEl) {
-    svcScrollHintEl.style.opacity = scrolled > 40 ? '0' : '1';
-  }
-}
-
-function animateServicesCarousel() {
-  // Sur mobile : pas de carousel, on s'arrête
-  if (isSvcMobile()) {
-    svcCards.forEach(card => { card.style.transform = ''; });
-    svcRafRunning = false;
-    return;
-  }
-  svcRafRunning = true;
-
-  svcCurrentOffset += (svcTargetOffset - svcCurrentOffset) * 0.08;
-
-  // Positionnement vertical de chaque carte (en vh)
-  const scrollFrac = svcCurrentOffset / 100;
-  svcCards.forEach((card, i) => {
-    const yVh = (i - scrollFrac) * 100;
-    card.style.transform = `translateY(${yVh}vh)`;
-  });
-
-  // Slide active (dot + texte fantôme)
-  const dotIndex = Math.min(Math.round(scrollFrac), TOTAL_SLIDES - 1);
-  if (dotIndex !== svcActiveDot) {
-    svcActiveDot = dotIndex;
-    svcDots.forEach((d, i) => d.classList.toggle('active', i === dotIndex));
-
-    // Fondu du texte fantôme
-    if (servicesGhostEl) {
-      servicesGhostEl.style.opacity = '0';
-      setTimeout(() => {
-        servicesGhostEl.textContent = SLIDE_NAMES[dotIndex];
-        servicesGhostEl.style.opacity = '1';
-      }, 200);
-    }
-  }
-
-  requestAnimationFrame(animateServicesCarousel);
-}
-
-// Redémarrer le carousel si on passe de mobile → desktop
-window.addEventListener('resize', () => {
-  if (!isSvcMobile() && !svcRafRunning) {
-    animateServicesCarousel();
-  }
-}, { passive: true });
-
-window.addEventListener('scroll', updateServicesTarget, { passive: true });
-updateServicesTarget();
-animateServicesCarousel();
-
-// ─── Projets — chargement depuis projects.json ───
+// ─── Projets - chargement depuis projects.json ───
 function buildProjectCard(p) {
   const article = document.createElement('article');
   article.className = 'pj-card';
@@ -229,7 +148,7 @@ async function loadProjects() {
 
 loadProjects();
 
-// ─── Projets — brackets inversion + panel vidéo ───
+// ─── Projets - brackets inversion + panel vidéo ───
 const PJ_OFFSET = 10; // distance bracket / bord de la carte (px)
 const PJ_SIZE   = 16; // taille du bracket (px)
 let   pjActiveCard = null;
@@ -288,7 +207,7 @@ function pjCloseProject() {
   document.body.style.overflow = '';
 }
 
-// Clic sur une carte (délégation — fonctionne avec les cartes chargées dynamiquement)
+// Clic sur une carte (délégation - fonctionne avec les cartes chargées dynamiquement)
 document.addEventListener('click', e => {
   const card = e.target.closest('.pj-card');
   if (card) pjOpenProject(card);
