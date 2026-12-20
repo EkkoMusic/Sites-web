@@ -102,8 +102,13 @@ if (heroEl && albumsInner) {
     albumsInner.style.transform =
       `rotate(-7deg) perspective(1400px) rotateX(${currentTiltX}deg) rotateY(${currentTiltY}deg)`;
 
-    tiltRafId = requestAnimationFrame(animateTilt);
+    tiltRafId = heroVisible ? requestAnimationFrame(animateTilt) : null;
   }
+  let heroVisible = true;
+  new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    if (heroVisible && !tiltRafId) tiltRafId = requestAnimationFrame(animateTilt);
+  }).observe(heroEl);
   animateTilt();
 }
 
@@ -120,7 +125,7 @@ function buildProjectCard(p) {
   if (p.prod)     article.dataset.prod   = p.prod;
   if (p.desc)     article.dataset.desc   = p.desc;
 
-  const bgStyle = [`background-image:url('https://img.youtube.com/vi/${p.video}/maxresdefault.jpg')`];
+  const bgStyle = [];
   if (p.bgSize)     bgStyle.push(`background-size: ${p.bgSize}`);
   if (p.bgPosition) bgStyle.push(`background-position: ${p.bgPosition}`);
   const bgClass = p.bgSize ? 'pj-bg pj-bg--zoom' : 'pj-bg';
@@ -128,7 +133,7 @@ function buildProjectCard(p) {
   article.innerHTML = `
     <span class="pj-br pj-br--tl"></span><span class="pj-br pj-br--tr"></span>
     <span class="pj-br pj-br--bl"></span><span class="pj-br pj-br--br"></span>
-    <div class="${bgClass}" style="${bgStyle.join('; ')};"></div>
+    <div class="${bgClass}" data-bg="https://img.youtube.com/vi/${p.video}/maxresdefault.jpg" style="${bgStyle.join('; ')}"></div>
     <div class="pj-label"><h3>${p.title}</h3></div>`;
   return article;
 }
@@ -141,6 +146,15 @@ async function loadProjects() {
     const data = await res.json();
     grid.innerHTML = '';
     data.forEach(p => grid.appendChild(buildProjectCard(p)));
+    const thumbObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.style.backgroundImage = `url('${el.dataset.bg}')`;
+        thumbObserver.unobserve(el);
+      });
+    }, { rootMargin: '600px 0px' });
+    grid.querySelectorAll('.pj-bg[data-bg]').forEach(el => thumbObserver.observe(el));
   } catch (e) {
     console.error('Impossible de charger projects.json', e);
   }
