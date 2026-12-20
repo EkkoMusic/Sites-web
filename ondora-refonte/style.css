@@ -827,6 +827,44 @@ em { font-style: normal; }
     0 16px 28px -10px rgba(34, 25, 15, 0.35);
 }
 
+/* petite bulle avec le nom du partenaire au survol */
+.partenaires-grid li { position: relative; }
+.partenaires-grid li:hover { z-index: 3; }
+.partenaires-grid li::after {
+  content: attr(data-name);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translate(-50%, 4px);
+  padding: 0.4rem 0.7rem;
+  background: var(--espresso);
+  color: var(--cream);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+.partenaires-grid li::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translate(-50%, 4px);
+  border: 6px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--espresso);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+.partenaires-grid li:hover::after,
+.partenaires-grid li:hover::before { opacity: 1; transform: translate(-50%, 0); }
+
 .partenaires-grid img {
   max-height: 62px;
   max-width: 100%;
