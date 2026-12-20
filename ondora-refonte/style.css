@@ -909,7 +909,7 @@ em { font-style: normal; }
 
 .contact-item {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 110px 1fr;
   align-items: baseline;
   gap: 1rem;
   padding: 1rem 0;
@@ -931,6 +931,8 @@ em { font-style: normal; }
 }
 
 .contact-item a:hover { color: var(--sage); }
+
+.contact-city { color: var(--cream-soft); margin-left: 0.35rem; white-space: nowrap; }
 
 .contact-visual {
   aspect-ratio: 3 / 4;
