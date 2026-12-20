@@ -911,35 +911,6 @@ em { font-style: normal; }
   margin-bottom: 3rem;
 }
 
-.contact-info {
-  border-top: 1px solid var(--line-dark);
-}
-
-.contact-item {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--line-dark);
-  font-size: 1.05rem;
-}
-
-.contact-label {
-  font-family: var(--font);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--sage);
-}
-
-.contact-item a {
-  transition: color 0.2s ease;
-  word-break: break-word;
-}
-
-.contact-item a:hover { color: var(--sage); }
-
 /* ── Formulaire ── */
 .contact-form {
   display: grid;
@@ -966,7 +937,6 @@ em { font-style: normal; }
 }
 
 .cf-field input,
-.cf-field select,
 .cf-field textarea {
   width: 100%;
   font: inherit;
@@ -982,17 +952,49 @@ em { font-style: normal; }
 
 .cf-field textarea { resize: vertical; min-height: 6.5rem; line-height: 1.6; }
 
-.cf-field select {
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
-  background-image: linear-gradient(45deg, transparent 50%, var(--cream-mute) 50%), linear-gradient(135deg, var(--cream-mute) 50%, transparent 50%);
-  background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%;
-  background-size: 5px 5px, 5px 5px;
-  background-repeat: no-repeat;
+.cf-chips { border: 0; padding: 0; margin: 0; min-width: 0; }
+.cf-chips legend {
+  padding: 0;
+  margin-bottom: 0.7rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
 }
-
-.cf-field select option { color: var(--ink); }
+.cf-chip-list { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.cf-chip { position: relative; cursor: pointer; }
+.cf-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cf-field .cf-chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem 0.5rem 0.8rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cream-mute);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.cf-field .cf-chip span::before {
+  content: "+";
+  display: inline-block;
+  width: 0.8em;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--sage);
+  transition: transform 0.25s ease;
+}
+.cf-chip:hover span { color: var(--cream); border-color: var(--cream-mute); }
+.cf-chip input:checked + span {
+  color: var(--cream);
+  border-color: var(--sage);
+  background: rgba(143, 181, 159, 0.14);
+}
+.cf-chip input:checked + span::before { transform: rotate(45deg); }
+.cf-chip input:focus-visible + span { outline: 2px solid var(--sage); outline-offset: 2px; }
 
 .cf-field input:focus,
 .cf-field select:focus,
@@ -1218,7 +1220,6 @@ em { font-style: normal; }
   .projets-grid { grid-template-columns: 1fr; gap: 0.75rem; }
   .projets-grid .pj-card:nth-child(-n+2) { grid-column: auto; }
 
-  .contact-item { grid-template-columns: 1fr; gap: 0.25rem; }
   .cf-row { grid-template-columns: 1fr; }
 
   .footer-top { grid-template-columns: 1fr 1fr; }

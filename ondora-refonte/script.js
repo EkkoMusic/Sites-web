@@ -364,7 +364,11 @@ window.addEventListener('scroll', () => {
       const res = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify((() => {
+          const fd = new FormData(form), out = Object.fromEntries(fd);
+          out.projet = fd.getAll('projet').join(', ') || 'Non précisé';
+          return out;
+        })()),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {

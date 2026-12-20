@@ -231,15 +231,18 @@
             <input type="email" name="email" autocomplete="email" required />
           </label>
         </div>
-        <label class="cf-field">
-          <span>Projet</span>
-          <select name="projet">
-            <option>Post-production</option>
-            <option>Composition</option>
-            <option>Enregistrement</option>
-            <option>Autre</option>
-          </select>
-        </label>
+        <fieldset class="cf-field cf-chips">
+          <legend>Projet</legend>
+          <div class="cf-chip-list">
+            <label class="cf-chip"><input type="checkbox" name="projet" value="Sound Design" /><span>Sound Design</span></label>
+            <label class="cf-chip"><input type="checkbox" name="projet" value="Musique à l&#39;image" /><span>Musique à l&#39;image</span></label>
+            <label class="cf-chip"><input type="checkbox" name="projet" value="Composition" /><span>Composition</span></label>
+            <label class="cf-chip"><input type="checkbox" name="projet" value="Enregistrement" /><span>Enregistrement</span></label>
+            <label class="cf-chip"><input type="checkbox" name="projet" value="Mixage" /><span>Mixage</span></label>
+            <label class="cf-chip"><input type="checkbox" name="projet" value="Mastering" /><span>Mastering</span></label>
+            <label class="cf-chip"><input type="checkbox" name="projet" value="Autre" /><span>Autre</span></label>
+          </div>
+        </fieldset>
         <label class="cf-field">
           <span>Message</span>
           <textarea name="message" rows="4" required></textarea>
@@ -251,16 +254,6 @@
         </div>
       </form>
 
-      <ul class="contact-info">
-        <li class="contact-item">
-          <span class="contact-label">Téléphone</span>
-          <a href="tel:0768846648">07 68 84 66 48</a>
-        </li>
-        <li class="contact-item">
-          <span class="contact-label">Studios</span>
-          <span>Tours &amp; Saint-Brieuc, France</span>
-        </li>
-      </ul>
       </div>
       <figure class="contact-visual">
         <img src="images/contact-casque.jpg" alt="Écouteur de casque de studio en gros plan" loading="lazy" />
