@@ -311,7 +311,7 @@ window.addEventListener('scroll', () => {
   if (!needle) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const REST = -44.25, MAX = 38;   // butée gauche (position de la photo) et zone rouge
+  const REST = -44.25, MAX = -16;  // butée gauche (position de la photo), jamais plus loin que le « 5 »
   let visible = false, rafId = null;
   let lastY = window.scrollY, level = 0, angle = REST;
 
@@ -320,9 +320,10 @@ window.addEventListener('scroll', () => {
     const speed = Math.min(1, Math.abs(y - lastY) / 30);
     lastY = y;
     level += (speed - level) * (speed > level ? 0.3 : 0.045);
-    const flutter = level > 0.03 ? (Math.random() - 0.5) * 6 * level : 0;
-    const target = REST + level * (MAX - REST) + flutter;
+    const flutter = level > 0.03 ? (Math.random() - 0.5) * 3 * level : 0;
+    const target = Math.min(MAX, REST + level * (MAX - REST) + flutter);
     angle += (target - angle) * (target > angle ? 0.22 : 0.07);
+    angle = Math.min(MAX, angle);
     needle.setAttribute('transform', `rotate(${angle.toFixed(2)} 336 605)`);
     rafId = visible ? requestAnimationFrame(frame) : null;
   }
