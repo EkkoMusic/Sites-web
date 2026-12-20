@@ -72,30 +72,6 @@ em { font-style: normal; }
 }
 
 /* ─── Titres de section ─── */
-.section-tag {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--cream-mute);
-  margin-bottom: 1.5rem;
-}
-
-.section-tag span {
-  color: var(--amber);
-}
-
-.section-tag::after {
-  content: '';
-  flex: 0 0 48px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.5;
-}
-
 .section-title {
   font-family: var(--font);
   font-weight: 500;
@@ -127,7 +103,6 @@ em { font-style: normal; }
   margin-bottom: 3.5rem;
 }
 
-.section-header .section-tag { grid-column: 1 / -1; margin-bottom: 0; }
 .section-header .section-title { margin-bottom: 0; }
 
 /* ─── Boutons ─── */
@@ -414,8 +389,6 @@ em { font-style: normal; }
   padding: 8rem 0;
 }
 
-.manifesto .section-tag { color: var(--ink-soft); }
-.manifesto .section-tag span { color: #b85a1f; }
 
 .manifesto-inner {
   display: grid;
@@ -821,8 +794,6 @@ em { font-style: normal; }
   color: var(--ink);
 }
 
-.apropos .section-tag { color: var(--ink-soft); }
-.apropos .section-tag span { color: #b85a1f; }
 .apropos .section-title em { color: #b85a1f; }
 
 .apropos-inner {
