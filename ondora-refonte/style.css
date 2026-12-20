@@ -940,7 +940,85 @@ em { font-style: normal; }
 
 .contact-item a:hover { color: var(--sage); }
 
-.contact-city { color: var(--cream-soft); margin-left: 0.35rem; white-space: nowrap; }
+/* ── Formulaire ── */
+.contact-form {
+  display: grid;
+  gap: 1.4rem;
+  margin-bottom: 3rem;
+}
+
+.cf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.cf-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.cf-field span {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.cf-field input,
+.cf-field select,
+.cf-field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--cream);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-dark);
+  border-radius: 0;
+  padding: 0.45rem 0 0.6rem;
+  transition: border-color 0.2s ease;
+}
+
+.cf-field textarea { resize: vertical; min-height: 6.5rem; line-height: 1.6; }
+
+.cf-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--cream-mute) 50%), linear-gradient(135deg, var(--cream-mute) 50%, transparent 50%);
+  background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.cf-field select option { color: var(--ink); }
+
+.cf-field input:focus,
+.cf-field select:focus,
+.cf-field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--sage);
+}
+
+.cf-field.is-invalid input,
+.cf-field.is-invalid textarea { border-bottom-color: #c8694a; }
+
+.cf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.cf-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.cf-actions .btn[disabled] { opacity: 0.6; cursor: default; }
+
+.cf-status { font-size: 0.9rem; color: var(--cream-soft); }
+.cf-status.is-ok { color: var(--sage); }
+.cf-status.is-error { color: #e08a6a; }
 
 .contact-visual {
   aspect-ratio: 3 / 4;
@@ -1141,6 +1219,7 @@ em { font-style: normal; }
   .projets-grid .pj-card:nth-child(-n+2) { grid-column: auto; }
 
   .contact-item { grid-template-columns: 1fr; gap: 0.25rem; }
+  .cf-row { grid-template-columns: 1fr; }
 
   .footer-top { grid-template-columns: 1fr 1fr; }
 }

@@ -333,3 +333,54 @@ window.addEventListener('scroll', () => {
     if (visible && !rafId) { lastY = window.scrollY; rafId = requestAnimationFrame(frame); }
   }).observe(needle.ownerSVGElement);
 })();
+
+// ─── Formulaire de contact (Web3Forms) ───
+(function () {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+  const status = form.querySelector('.cf-status');
+  const button = form.querySelector('button[type="submit"]');
+
+  function setStatus(text, kind) {
+    status.textContent = text;
+    status.className = 'cf-status' + (kind ? ' is-' + kind : '');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // vérification simple des champs obligatoires
+    let ok = true;
+    form.querySelectorAll('[required]').forEach((el) => {
+      const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      el.closest('.cf-field').classList.toggle('is-invalid', bad);
+      if (bad) ok = false;
+    });
+    if (!ok) { setStatus('Merci de remplir votre nom, un email valide et votre message.', 'error'); return; }
+
+    button.disabled = true;
+    setStatus('Envoi en cours…');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success) {
+        form.reset();
+        setStatus('Merci, votre message est bien envoyé. On vous répond très vite.', 'ok');
+      } else {
+        throw new Error(data.message || 'Erreur');
+      }
+    } catch (err) {
+      setStatus("L'envoi n'a pas fonctionné. Réessayez, ou appelez-nous au 07 68 84 66 48.", 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  form.querySelectorAll('[required]').forEach((el) =>
+    el.addEventListener('input', () => el.closest('.cf-field').classList.remove('is-invalid')));
+})();
+

@@ -215,18 +215,46 @@
       <h2 class="contact-title">Prêt à donner vie<br />à votre <em>projet&nbsp;?</em></h2>
       <p class="contact-desc">Discutons de votre vision. Nous sommes disponibles pour vous accompagner du premier contact jusqu'à la livraison finale.</p>
 
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="fcbe4893-05db-4bc4-bdad-f3d62ddba0f4" />
+        <input type="hidden" name="subject" value="Nouveau message depuis ondora.fr" />
+        <input type="hidden" name="from_name" value="Site Ondora" />
+        <input type="checkbox" name="botcheck" class="cf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="cf-row">
+          <label class="cf-field">
+            <span>Nom</span>
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="cf-field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+        </div>
+        <label class="cf-field">
+          <span>Projet</span>
+          <select name="projet">
+            <option>Post-production</option>
+            <option>Composition</option>
+            <option>Enregistrement</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label class="cf-field">
+          <span>Message</span>
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+
+        <div class="cf-actions">
+          <button type="submit" class="btn btn--primary">Envoyer</button>
+          <p class="cf-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
       <ul class="contact-info">
         <li class="contact-item">
           <span class="contact-label">Téléphone</span>
           <a href="tel:0768846648">07 68 84 66 48</a>
-        </li>
-        <li class="contact-item">
-          <span class="contact-label">Email</span>
-          <span><a href="mailto:aubertristan@gmail.com">aubertristan@gmail.com</a> <span class="contact-city">· Tours</span></span>
-        </li>
-        <li class="contact-item">
-          <span class="contact-label">Email</span>
-          <span><a href="mailto:pierresanges@gmail.com">pierresanges@gmail.com</a> <span class="contact-city">· Saint-Brieuc</span></span>
         </li>
         <li class="contact-item">
           <span class="contact-label">Studios</span>
