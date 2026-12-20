@@ -4,8 +4,6 @@
 
 // ─── Navbar scroll effect ───
 const navbar = document.getElementById('navbar');
-let lastScroll = 0;
-
 window.addEventListener('scroll', () => {
   const currentScroll = window.scrollY;
   if (currentScroll > 60) {
@@ -13,7 +11,6 @@ window.addEventListener('scroll', () => {
   } else {
     navbar.classList.remove('scrolled');
   }
-  lastScroll = currentScroll;
 }, { passive: true });
 
 // ─── Mobile nav toggle ───
@@ -48,7 +45,7 @@ navLinks.querySelectorAll('a').forEach(link => {
 
 // ─── Scroll reveal ───
 const revealElements = document.querySelectorAll(
-  '.service-card, .projet-card, .apropos-feature, .studio-badge, .floating-card, .section-header'
+  '.section-header, .manifesto-text, .manifesto-visual, .apropos-visual, .apropos-content, .contact-content, .contact-visual'
 );
 
 revealElements.forEach(el => el.classList.add('reveal'));
@@ -108,38 +105,6 @@ if (heroEl && albumsInner) {
     tiltRafId = requestAnimationFrame(animateTilt);
   }
   animateTilt();
-}
-
-// ─── Effet tilt 3D sur le bloc photo À propos ───
-const aproposVisual = document.querySelector('.apropos-visual');
-const aproposTilt   = document.getElementById('aproposTilt');
-
-let apTargetX = 0, apTargetY = 0;
-let apCurrentX = 0, apCurrentY = 0;
-let apRafId = null;
-
-if (aproposVisual && aproposTilt) {
-  aproposVisual.addEventListener('mousemove', (e) => {
-    const rect = aproposVisual.getBoundingClientRect();
-    const nx = (e.clientX - rect.left  - rect.width  / 2) / (rect.width  / 2);
-    const ny = (e.clientY - rect.top   - rect.height / 2) / (rect.height / 2);
-    apTargetX = ny * -5;   // rotateX ±5°
-    apTargetY = nx *  6;   // rotateY ±6°
-  }, { passive: true });
-
-  aproposVisual.addEventListener('mouseleave', () => {
-    apTargetX = 0;
-    apTargetY = 0;
-  });
-
-  function animateAproposTilt() {
-    apCurrentX += (apTargetX - apCurrentX) * 0.07;
-    apCurrentY += (apTargetY - apCurrentY) * 0.07;
-    aproposTilt.style.transform =
-      `perspective(1200px) rotateX(${apCurrentX}deg) rotateY(${apCurrentY}deg)`;
-    apRafId = requestAnimationFrame(animateAproposTilt);
-  }
-  animateAproposTilt();
 }
 
 // ─── Services — carousel vertical style Resort Kaskady ───
@@ -372,60 +337,3 @@ window.addEventListener('scroll', () => {
     }
   });
 }, { passive: true });
-
-// ═══════════════════ DANS NOS MURS — Modal flip vidéo ═══════════════════
-(function () {
-  const modal    = document.getElementById('dnmModal');
-  const backdrop = document.getElementById('dnmModalBackdrop');
-  const inner    = document.getElementById('dnmModalInner');
-  const iframe   = document.getElementById('dnmIframe');
-  const closeBtn = document.getElementById('dnmModalClose');
-  const titleEl  = document.getElementById('dnmModalTitle');
-  const bioEl    = document.getElementById('dnmModalBio');
-
-  if (!modal) return;
-
-  function openModal(videoId, name, bio) {
-    titleEl.textContent = name;
-    bioEl.textContent   = bio;
-    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal() {
-    modal.classList.remove('active');
-    iframe.src = '';
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('.dnm-card[data-video]').forEach(card => {
-    card.addEventListener('click', () => {
-      const videoId = card.dataset.video;
-      const name    = card.querySelector('.dnm-card-name').textContent;
-      const bio     = card.querySelector('.dnm-card-bio').textContent;
-      openModal(videoId, name, bio);
-    });
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        card.click();
-      }
-    });
-  });
-
-  closeBtn.addEventListener('click', closeModal);
-  backdrop.addEventListener('click', closeModal);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
-  });
-})();
-
-// ─── Pause banner animation on reduced motion ───
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const bannerTrack = document.getElementById('bannerTrack');
-  if (bannerTrack) {
-    bannerTrack.style.animationPlayState = 'paused';
-  }
-}
-

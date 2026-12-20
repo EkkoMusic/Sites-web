@@ -7,7 +7,7 @@
   <link rel="icon" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,14 +19,12 @@
         <img src="images/logo.png" alt="Ondora Productions" />
       </a>
       <ul class="nav-links">
-        <li><a href="#accueil">Accueil</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#projets">Projets</a></li>
         <li><a href="#propos">À propos</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a href="mecena.html" class="nav-cta nav-cta--ghost">Mécénat</a>
-      <a href="#contact" class="nav-cta">Nous contacter</a>
+      <a href="#contact" class="nav-cta"><span class="rec-dot"></span>Nous contacter</a>
       <button class="nav-toggle" id="navToggle" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
@@ -35,20 +33,10 @@
 
   <!-- ═══════════════════ HERO ═══════════════════ -->
   <section class="hero" id="accueil">
-    <div class="hero-bg">
-      <div class="hero-glow"></div>
-      <div class="hero-grid"></div>
-    </div>
 
-    <!-- Titre centré en haut -->
     <div class="hero-top">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        Studios à Tours &amp; Saint-Brieuc
-      </div>
-      <h1 class="hero-title">
-        Ondora <span class="gradient-text">Productions</span>
-      </h1>
+      <p class="hero-kicker">Studio son — Tours &amp; Saint-Brieuc</p>
+      <h1 class="hero-title">Ondora <em>Productions</em></h1>
     </div>
 
     <!-- Bandeau pochettes diagonal pleine largeur -->
@@ -84,7 +72,6 @@
       </div>
     </div>
 
-    <!-- Description + CTA en bas -->
     <div class="hero-bottom">
       <p class="hero-desc">
         Studio de Post-Production, Composition &amp; Enregistrement.<br />
@@ -94,50 +81,46 @@
         <a href="#projets" class="btn btn--primary">Voir nos projets</a>
         <a href="#services" class="btn btn--ghost">Nos services</a>
       </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-num">2</span>
-          <span class="stat-label">Studios</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">+50</span>
-          <span class="stat-label">Projets</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">8</span>
-          <span class="stat-label">Services</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MANIFESTE ═══════════════════ -->
+  <section class="manifesto">
+    <div class="container manifesto-inner">
+      <div class="manifesto-text">
+        <p class="section-tag"><span>00</span> Le studio</p>
+        <p class="manifesto-lead">Nous écrivons, enregistrons et mixons le son de vos films — <em>de la première note à la copie finale.</em></p>
+        <div class="manifesto-stats">
+          <div class="stat"><span class="stat-num">2</span><span class="stat-label">Studios, Tours &amp; Saint-Brieuc</span></div>
+          <div class="stat"><span class="stat-num">+50</span><span class="stat-label">Projets accompagnés</span></div>
+          <div class="stat"><span class="stat-num">8</span><span class="stat-label">Savoir-faire du son</span></div>
         </div>
       </div>
-    </div>
-
-    <div class="hero-scroll-hint">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
+      <figure class="manifesto-visual">
+        <img src="images/manifesto-tape.jpg" alt="Magnétophone à bandes Grundig" loading="lazy" />
+      </figure>
     </div>
   </section>
 
   <!-- ═══════════════════ SERVICES ═══════════════════ -->
-  <!-- Zone de scroll : 4 × 100vh pour 3 slides -->
+  <!-- Zone de scroll : 4 × 100vh pour 3 slides (desktop) -->
   <div class="services-scroll-zone" id="servicesScrollZone">
     <section class="services" id="services">
 
-      <!-- Fond plein écran (image de studio) -->
       <div class="services-bg">
-        <img src="images/F9rgp9OW8AASeur.jfif" alt="Studio Ondora"
-             onerror="this.src='images/ekko-studio.png'" />
+        <img src="images/svc-bg-console.jpg" alt="" />
       </div>
+
+      <p class="section-tag services-label"><span>01</span> Services</p>
 
       <!-- Texte fantôme — nom de la section courante -->
       <div class="services-ghost" id="servicesGhost">Post-Production</div>
 
-      <!-- Cartes verticales -->
       <div class="svc-cards-wrap">
 
-        <!-- Carte 01 — Post-Production -->
         <article class="svc-card">
           <div class="svc-card-frame">
+            <div class="svc-card-img"><img src="images/svc-postprod.jpg" alt="Console de mixage" loading="lazy" /></div>
             <span class="svc-card-num">01 / 03</span>
             <h3 class="svc-card-title">Post-Production</h3>
             <p class="svc-card-desc">Mixage, mastering et finalisation sonore.</p>
@@ -151,9 +134,9 @@
           </div>
         </article>
 
-        <!-- Carte 02 — Composition -->
         <article class="svc-card">
           <div class="svc-card-frame">
+            <div class="svc-card-img"><img src="images/svc-composition.jpg" alt="Clavier de piano" loading="lazy" /></div>
             <span class="svc-card-num">02 / 03</span>
             <h3 class="svc-card-title">Composition</h3>
             <p class="svc-card-desc">Musiques originales, arrangements et création sonore.</p>
@@ -167,9 +150,9 @@
           </div>
         </article>
 
-        <!-- Carte 03 — Enregistrement -->
         <article class="svc-card">
           <div class="svc-card-frame">
+            <div class="svc-card-img"><img src="images/svc-enregistrement.jpg" alt="Micro de studio" loading="lazy" /></div>
             <span class="svc-card-num">03 / 03</span>
             <h3 class="svc-card-title">Enregistrement</h3>
             <p class="svc-card-desc">Prises de son de qualité studio dans nos espaces acoustiques traités — Tours &amp; Saint-Brieuc.</p>
@@ -183,32 +166,30 @@
           </div>
         </article>
 
-      </div><!-- /.svc-cards-wrap -->
+      </div>
 
-      <!-- Dots de navigation -->
       <div class="svc-nav-dots">
         <span class="svc-dot active"></span>
         <span class="svc-dot"></span>
         <span class="svc-dot"></span>
       </div>
 
-      <!-- Scroll hint -->
       <div class="svc-scroll-hint" id="svcScrollHint">
         <span>Défiler</span>
         <div class="svc-scroll-hint-line"></div>
       </div>
 
     </section>
-  </div><!-- /.services-scroll-zone -->
+  </div>
 
   <!-- ═══════════════════ PROJETS ═══════════════════ -->
   <section class="projets" id="projets">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Portfolio</span>
-        <h2 class="section-title">Nos <span class="gradient-text">Projets</span></h2>
+      <header class="section-header">
+        <p class="section-tag"><span>02</span> Portfolio</p>
+        <h2 class="section-title">Nos <em>projets</em></h2>
         <p class="section-desc">Une sélection de nos dernières réalisations à travers différents genres et disciplines.</p>
-      </div>
+      </header>
 
       <div class="projets-grid" id="projetsGrid">
         <!-- Cartes chargées dynamiquement depuis projects.json -->
@@ -246,28 +227,13 @@
   <section class="apropos" id="propos">
     <div class="container">
       <div class="apropos-inner">
-        <div class="apropos-visual">
-          <div class="apropos-visual-tilt" id="aproposTilt">
-            <div class="apropos-img-wrap">
-              <img src="images/Ekkorecrop.jfif" alt="Studio Ondora" />
-              <div class="apropos-img-glow"></div>
-            </div>
-            <div class="apropos-card floating-card">
-              <div class="floating-card-icon">🎵</div>
-              <span class="floating-card-num">+50</span>
-              <span class="floating-card-label">Projets réalisés</span>
-            </div>
-            <div class="apropos-card floating-card floating-card--2">
-              <div class="floating-card-icon">📍</div>
-              <span class="floating-card-num">2</span>
-              <span class="floating-card-label">Studios en France</span>
-            </div>
-          </div>
-        </div>
+        <figure class="apropos-visual">
+          <img src="images/studio-room.jpg" alt="Salle de prise de son avec batterie et micro" loading="lazy" />
+        </figure>
 
         <div class="apropos-content">
-          <span class="section-tag">Notre histoire</span>
-          <h2 class="section-title">Ils nous ont<br /><span class="gradient-text">fait confiance</span></h2>
+          <p class="section-tag"><span>03</span> Notre histoire</p>
+          <h2 class="section-title">Ils nous ont <em>fait confiance</em></h2>
           <p class="apropos-text">
             Ondora Productions est un studio de post-production, composition et enregistrement basé en France, avec deux antennes à Tours et à Saint-Brieuc.
           </p>
@@ -275,61 +241,21 @@
             Nous sommes deux amis et compositeurs passionnés, et nous accompagnons artistes, réalisateurs et créateurs à chaque étape de leur projet — du premier accord jusqu'à la diffusion finale.
           </p>
 
-          <div class="apropos-features">
-            <div class="apropos-feature">
-              <div class="feature-check">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-              </div>
-              <span>Équipements professionnels haut de gamme</span>
-            </div>
-            <div class="apropos-feature">
-              <div class="feature-check">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-              </div>
-              <span>Acoustique traitée dans nos studios</span>
-            </div>
-            <div class="apropos-feature">
-              <div class="feature-check">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-              </div>
-              <span>Ingénieurs du son expérimentés</span>
-            </div>
-            <div class="apropos-feature">
-              <div class="feature-check">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-              </div>
-              <span>Suivi personnalisé de chaque projet</span>
-            </div>
-          </div>
+          <ul class="apropos-features">
+            <li>Équipements professionnels haut de gamme</li>
+            <li>Acoustique traitée dans nos studios</li>
+            <li>Ingénieurs du son expérimentés</li>
+            <li>Suivi personnalisé de chaque projet</li>
+          </ul>
 
           <div class="studios-badges">
             <div class="studio-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              <div>
-                <strong>Tours</strong>
-                <span>Studio principal</span>
-              </div>
+              <span>Studio principal</span>
+              <strong>Tours</strong>
             </div>
             <div class="studio-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              <div>
-                <strong>Saint-Brieuc</strong>
-                <span>Studio secondaire</span>
-              </div>
+              <span>Studio secondaire</span>
+              <strong>Saint-Brieuc</strong>
             </div>
           </div>
         </div>
@@ -347,101 +273,14 @@
           <img src="images/nouvelleaquitaine_white_text.png"           alt="Nouvelle-Aquitaine" />
           <img src="images/ZeratoR.png"                                alt="ZeratoR" />
           <!-- Doublon pour la boucle infinie -->
-          <img src="images/ARS.png"                                    alt="ARS" aria-hidden="true" />
-          <img src="images/bordeaux_metropole_white_text.png"          alt="Bordeaux Métropole" aria-hidden="true" />
-          <img src="images/centre monument nationnaux.png"             alt="Centre des Monuments Nationaux" aria-hidden="true" />
-          <img src="images/FranceTV_france_white (1).png"              alt="France TV" aria-hidden="true" />
-          <img src="images/Galions.png"                                alt="Galions" aria-hidden="true" />
-          <img src="images/ministrere de la culture.png"               alt="Ministère de la Culture" aria-hidden="true" />
-          <img src="images/nouvelleaquitaine_white_text.png"           alt="Nouvelle-Aquitaine" aria-hidden="true" />
-          <img src="images/ZeratoR.png"                                alt="ZeratoR" aria-hidden="true" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════ DANS NOS MURS ═══════════════════ -->
-  <section class="dnm" id="dans-nos-murs">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Artistes</span>
-        <h2 class="section-title">Dans nos <span class="gradient-text">murs</span></h2>
-        <p class="section-desc">Découvrez les artistes que nous aidons à se développer.</p>
-      </div>
-
-      <div class="dnm-grid">
-
-        <!-- TieBreak -->
-        <article class="dnm-card" data-video="ws98RKabHTc" tabindex="0" role="button" aria-label="Voir TieBreak - The Band">
-          <div class="dnm-card-img-wrap">
-            <img src="images/tiebreak.jpg" alt="TieBreak - The Band" />
-            <div class="dnm-card-overlay"></div>
-            <div class="dnm-play-btn" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-          </div>
-          <div class="dnm-card-body">
-            <h3 class="dnm-card-name">TieBreak - The Band</h3>
-            <p class="dnm-card-bio">TieBreak puise son énergie dans des groupes aux riffs percutants et aux grooves arythmiques (Hot Snakes, QOTSA, Foo Fighters). Le tennis est à l'œuvre autant sur scène que dans leurs morceaux. Les échanges fusent, les joueurs transpirent, le match ne fait que commencer…</p>
-            <div class="dnm-card-socials">
-              <a href="https://instagram.com/tiebreak.theband" target="_blank" rel="noopener" class="dnm-social-link" onclick="event.stopPropagation()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                Instagram
-              </a>
-              <a href="https://facebook.com/tiebreaktheband" target="_blank" rel="noopener" class="dnm-social-link" onclick="event.stopPropagation()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                Facebook
-              </a>
-              <a href="https://www.youtube.com/@TiebreakBand" target="_blank" rel="noopener" class="dnm-social-link" onclick="event.stopPropagation()">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
-                YouTube
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- William Walker -->
-        <article class="dnm-card" tabindex="0" role="button" aria-label="Voir William Walker">
-          <div class="dnm-card-img-wrap">
-            <img src="images/william walker.jfif" alt="William Walker" />
-            <div class="dnm-card-overlay"></div>
-          </div>
-          <div class="dnm-card-body">
-            <h3 class="dnm-card-name">William Walker</h3>
-            <p class="dnm-card-bio">Artiste accompagné par Ondora Productions dans le développement de son univers sonore et artistique.</p>
-            <div class="dnm-card-socials">
-              <!-- À compléter -->
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- CTA Mécénat -->
-      <div class="dnm-mecena-cta">
-        <a href="mecena.html" class="btn btn--primary btn--mecena">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-          </svg>
-          Notre programme de Mécénat
-        </a>
-      </div>
-
-      <!-- Modal flip vidéo -->
-      <div class="dnm-modal" id="dnmModal" role="dialog" aria-modal="true" aria-label="Lecteur vidéo artiste">
-        <div class="dnm-modal-backdrop" id="dnmModalBackdrop"></div>
-        <div class="dnm-modal-inner" id="dnmModalInner">
-          <button class="dnm-modal-close" id="dnmModalClose" aria-label="Fermer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
-          <div class="dnm-modal-video">
-            <iframe id="dnmIframe" src="" frameborder="0"
-              allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="dnm-modal-info">
-            <h3 id="dnmModalTitle"></h3>
-            <p id="dnmModalBio"></p>
-          </div>
+          <img src="images/ARS.png"                                    alt="" aria-hidden="true" />
+          <img src="images/bordeaux_metropole_white_text.png"          alt="" aria-hidden="true" />
+          <img src="images/centre monument nationnaux.png"             alt="" aria-hidden="true" />
+          <img src="images/FranceTV_france_white (1).png"              alt="" aria-hidden="true" />
+          <img src="images/Galions.png"                                alt="" aria-hidden="true" />
+          <img src="images/ministrere de la culture.png"               alt="" aria-hidden="true" />
+          <img src="images/nouvelleaquitaine_white_text.png"           alt="" aria-hidden="true" />
+          <img src="images/ZeratoR.png"                                alt="" aria-hidden="true" />
         </div>
       </div>
     </div>
@@ -449,46 +288,34 @@
 
   <!-- ═══════════════════ CONTACT ═══════════════════ -->
   <section class="contact" id="contact">
-    <div class="contact-bg">
-      <div class="contact-orb"></div>
-    </div>
-    <div class="container">
-      <div class="contact-inner">
-        <div class="contact-content contact-content--centered">
-          <span class="section-tag">Travaillons ensemble</span>
-          <h2 class="section-title">Prêt à donner vie<br />à votre <span class="gradient-text">projet ?</span></h2>
-          <p class="contact-desc">Discutons de votre vision. Nous sommes disponibles pour vous accompagner du premier contact jusqu'à la livraison finale.</p>
-          <div class="contact-info">
-            <div class="contact-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-              <span>Tours &amp; Saint-Brieuc, France</span>
-            </div>
-            <div class="contact-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.77l3-.04a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.32a16 16 0 0 0 6.29 6.29l1.86-1.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-              <a href="tel:0768846648">07 68 84 66 48</a>
-            </div>
-            <div class="contact-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-              <a href="mailto:aubertristan@gmail.com">aubertristan@gmail.com</a>
-            </div>
-            <div class="contact-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-              <a href="mailto:pierresanges@gmail.com">pierresanges@gmail.com</a>
-            </div>
-          </div>
-        </div>
+    <div class="container contact-inner">
+      <div class="contact-content">
+      <p class="section-tag"><span>04</span> Travaillons ensemble</p>
+      <h2 class="contact-title">Prêt à donner vie<br />à votre <em>projet&nbsp;?</em></h2>
+      <p class="contact-desc">Discutons de votre vision. Nous sommes disponibles pour vous accompagner du premier contact jusqu'à la livraison finale.</p>
+
+      <ul class="contact-info">
+        <li class="contact-item">
+          <span class="contact-label">Téléphone</span>
+          <a href="tel:0768846648">07 68 84 66 48</a>
+        </li>
+        <li class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:aubertristan@gmail.com">aubertristan@gmail.com</a>
+        </li>
+        <li class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:pierresanges@gmail.com">pierresanges@gmail.com</a>
+        </li>
+        <li class="contact-item">
+          <span class="contact-label">Studios</span>
+          <span>Tours &amp; Saint-Brieuc, France</span>
+        </li>
+      </ul>
       </div>
+      <figure class="contact-visual">
+        <img src="images/contact-mic.jpg" alt="Micro vintage sous une lumière chaude" loading="lazy" />
+      </figure>
     </div>
   </section>
 
@@ -507,7 +334,6 @@
             <li><a href="#services">Services</a></li>
             <li><a href="#projets">Projets</a></li>
             <li><a href="#propos">À propos</a></li>
-            <li><a href="mecena.html">Mécénat</a></li>
           </ul>
         </div>
         <div class="footer-links-group">
