@@ -100,7 +100,7 @@ em { font-style: normal; }
   grid-template-columns: 1fr auto;
   align-items: end;
   gap: 1rem 3rem;
-  margin-bottom: 4rem;
+  margin-bottom: 3.5rem;
 }
 
 .section-header .section-title { margin-bottom: 0; }
@@ -276,6 +276,8 @@ em { font-style: normal; }
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  padding: 6rem 0 4rem;
   overflow: hidden;
   background:
     radial-gradient(ellipse 70% 45% at 50% 58%, rgba(224, 132, 60, 0.12), transparent 70%),
@@ -286,18 +288,10 @@ em { font-style: normal; }
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 9rem 2rem 1.5rem;
+  padding: 0 2rem 1.5rem;
   width: 100%;
 }
 
-.hero-kicker {
-  font-family: var(--font);
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--cream-mute);
-  margin-bottom: 1.5rem;
-}
 
 .hero-title {
   font-family: var(--font);
@@ -356,28 +350,8 @@ em { font-style: normal; }
   object-fit: cover;
 }
 
-.hero-bottom {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 1rem 2rem 6rem;
-  max-width: 640px;
-  width: 100%;
-}
 
-.hero-desc {
-  font-size: 1.05rem;
-  color: var(--cream-soft);
-  line-height: 1.7;
-  margin-bottom: 2rem;
-}
 
-.hero-actions {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
 
 
 /* ═══════════════════════════════════════════════════════
@@ -386,7 +360,7 @@ em { font-style: normal; }
 .manifesto {
   background: var(--paper);
   color: var(--ink);
-  padding: 10rem 0;
+  padding: 8rem 0;
 }
 
 
@@ -433,7 +407,7 @@ em { font-style: normal; }
    ═══════════════════════════════════════════════════════ */
 .services {
   position: relative;
-  padding: 10rem 0;
+  padding: 8rem 0;
   overflow: hidden;
   background: var(--espresso);
 }
@@ -561,7 +535,7 @@ em { font-style: normal; }
    PROJETS
    ═══════════════════════════════════════════════════════ */
 .projets {
-  padding: 10rem 0;
+  padding: 8rem 0;
   background: var(--espresso-2);
 }
 
@@ -789,7 +763,7 @@ em { font-style: normal; }
    À PROPOS (fond papier)
    ═══════════════════════════════════════════════════════ */
 .apropos {
-  padding: 10rem 0 7rem;
+  padding: 8rem 0 5rem;
   background: var(--paper);
   color: var(--ink);
 }
@@ -918,7 +892,7 @@ em { font-style: normal; }
    CONTACT
    ═══════════════════════════════════════════════════════ */
 .contact {
-  padding: 10rem 0;
+  padding: 8rem 0;
   background: var(--espresso);
 }
 
@@ -1113,6 +1087,20 @@ em { font-style: normal; }
 
   .nav-toggle { display: flex; }
 
+  .hero {
+    min-height: auto;
+    padding: 9rem 0 3.5rem;
+  }
+
+  .hero-title { font-size: clamp(3rem, 14vw, 4.4rem); }
+
+  .hero-albums-outer { padding: 3.5rem 0; }
+
+  .album-thumb {
+    width: 170px;
+    height: 170px;
+  }
+
   /* Menu mobile plein écran */
   .nav-links.open {
     display: flex;
@@ -1138,18 +1126,17 @@ em { font-style: normal; }
 
   .nav-links.open a.active::after { display: none; }
 
-  .hero-top { padding-top: 8rem; }
 
   .section-header { grid-template-columns: 1fr; }
 
   .manifesto,
   .projets,
-  .contact { padding: 7rem 0; }
+  .contact { padding: 5.5rem 0; }
 
-  .apropos { padding: 7rem 0 5rem; }
+  .apropos { padding: 5.5rem 0 4rem; }
 
 
-  .services { padding: 7rem 0; }
+  .services { padding: 5.5rem 0; }
 
   .projets-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -1162,9 +1149,6 @@ em { font-style: normal; }
   .container,
   .nav-container { padding: 0 1.25rem; }
 
-  .hero-bottom { padding: 1rem 1.25rem 5rem; }
-
-  .hero-actions { flex-direction: column; }
   .btn { width: 100%; }
 
   .studios-badges { grid-template-columns: 1fr; }
