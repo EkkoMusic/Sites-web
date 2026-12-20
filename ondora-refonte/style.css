@@ -27,6 +27,9 @@
   --amber:      #e0843c;
   --amber-soft: #f0b46a;
 
+  --green:      #3c6550;
+  --sage:       #8fb59f;
+
   --font: 'Instrument Sans', system-ui, sans-serif;
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -216,7 +219,7 @@ em { font-style: normal; }
   right: 0;
   bottom: -6px;
   height: 1px;
-  background: var(--amber);
+  background: var(--sage);
 }
 
 .nav-cta {
@@ -234,15 +237,16 @@ em { font-style: normal; }
 }
 
 .nav-cta:hover {
-  border-color: var(--amber);
-  background: rgba(224, 132, 60, 0.08);
+  border-color: var(--sage);
+  background: rgba(143, 181, 159, 0.08);
 }
 
 .rec-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--sage);
+  box-shadow: 0 0 6px rgba(143, 181, 159, 0.6);
 }
 
 .nav-toggle {
@@ -410,7 +414,7 @@ em { font-style: normal; }
   padding: 8rem 0;
   overflow: hidden;
   background: var(--espresso);
-  border-bottom: 1px solid rgba(224, 132, 60, 0.35);
+  border-bottom: 1px solid rgba(143, 181, 159, 0.35);
 }
 
 .services-bg {
@@ -501,7 +505,8 @@ em { font-style: normal; }
 }
 
 .svc-card-btn:hover {
-  background: var(--ink);
+  background: var(--green);
+  border-color: var(--green);
   color: var(--paper);
 }
 
@@ -586,7 +591,7 @@ em { font-style: normal; }
 .pj-br--br { bottom: 10px; right: 10px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 
 .pj-card:hover .pj-br {
-  border-color: var(--amber-soft);
+  border-color: var(--sage);
 }
 
 /* ── Panel vidéo ── */
@@ -792,7 +797,7 @@ em { font-style: normal; }
   content: counter(feat, decimal-leading-zero);
   font-family: var(--font);
   font-size: 0.7rem;
-  color: #b85a1f;
+  color: var(--green);
 }
 
 .studios-badges {
@@ -813,7 +818,7 @@ em { font-style: normal; }
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--green);
   margin-bottom: 0.3rem;
 }
 
@@ -914,7 +919,7 @@ em { font-style: normal; }
   font-size: 0.68rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cream-mute);
+  color: var(--sage);
 }
 
 .contact-item a {
@@ -922,7 +927,7 @@ em { font-style: normal; }
   word-break: break-word;
 }
 
-.contact-item a:hover { color: var(--amber-soft); }
+.contact-item a:hover { color: var(--sage); }
 
 .contact-visual {
   aspect-ratio: 3 / 4;
@@ -989,7 +994,7 @@ em { font-style: normal; }
   transition: color 0.2s ease;
 }
 
-.footer-links-group a:hover { color: var(--amber-soft); }
+.footer-links-group a:hover { color: var(--sage); }
 
 .footer-bottom {
   padding-top: 2rem;
